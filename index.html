@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1a2e">
+  <meta name="description" content="大马士革的光：顺着使徒行传，走过扫罗成为保罗的旅程。">
+  <title>大马士革的光 · 保罗之路</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 62,36 96,36 68,56 78,90 50,70 22,90 32,56 4,36 38,36' fill='%239fd8ff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #24170f;
+      --gold: #ffe08a;
+      --gold-deep: #a87422;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { font-size: 18px; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: #fff8ee;
+      font-family: "Noto Sans CJK SC", "Noto Sans CJK TC", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(159, 216, 255, 0.18), transparent 60%),
+        linear-gradient(180deg, #071426 0%, #10243f 46%, #1a3348 100%);
+      color-scheme: dark;
+    }
+    body.reduce *, body.reduce *::before, body.reduce *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    p { margin: 0.4em 0; }
+    h1, h2, .brand {
+      font-family: "STXinwei", "华文新魏", "AR PL UKai TW", "Noto Serif CJK SC", serif;
+      font-weight: 400;
+      margin: 0;
+    }
+    ::selection { background: #e7b84a; color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .sky, #snow { position: fixed; inset: 0; pointer-events: none; }
+    .sky { z-index: 0; }
+    #snow { z-index: 4; width: 100%; height: 100%; }
+    #app { position: relative; z-index: 2; }
+    #starfield {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1px; height: 1px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .tw {
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 8px #fff;
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    .tw:nth-child(odd) { animation-delay: -1.5s; }
+    @keyframes twinkle { 50% { opacity: 0.25; } }
+
+    .scripture {
+      font-family: "AR PL UKai TW", "AR PL UKai TW MBE", "Noto Serif CJK SC", serif;
+      line-height: 1.65;
+    }
+
+    .title-wrap {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px 120px;
+      position: relative;
+    }
+    .title-card { width: min(620px, 100%); text-align: center; position: relative; z-index: 1; }
+    .title-card .music { position: absolute; top: -8px; right: 0; }
+    .star-wrap {
+      width: 156px; height: 156px;
+      margin: 8px auto 0;
+      display: grid;
+      place-items: center;
+      position: relative;
+      color: var(--gold);
+    }
+    .star-wrap .rays {
+      position: absolute;
+      inset: -34px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 220, 140, 0) 0 8deg,
+        rgba(255, 220, 140, 0.8) 9deg 12deg,
+        rgba(255, 220, 140, 0) 13deg 45deg
+      );
+      -webkit-mask: radial-gradient(circle, transparent 0 24%, #000 38% 60%, transparent 70%);
+      mask: radial-gradient(circle, transparent 0 24%, #000 38% 60%, transparent 70%);
+      animation: spin 32s linear infinite;
+    }
+    .star-wrap .svg-star {
+      width: 112px; height: 112px;
+      filter: drop-shadow(0 0 16px rgba(255, 210, 110, 0.9));
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse {
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 26px rgba(255, 226, 150, 1)); }
+    }
+    .eyebrow {
+      letter-spacing: 0.24em;
+      font-size: 13px;
+      color: #e7c98a;
+      margin: 8px 0 4px;
+    }
+    h1 {
+      font-size: clamp(52px, 9vw, 84px);
+      color: #ffe7a8;
+      letter-spacing: 0.12em;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .lede { margin: 8px 0 0; color: #f3e6c8; }
+    .title-card blockquote {
+      margin: 18px auto 8px;
+      text-align: left;
+      background: rgba(246, 236, 212, 0.95);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 16px 18px 12px;
+    }
+    .title-card blockquote p { margin: 0; font-size: 22px; }
+    .title-card blockquote footer {
+      margin-top: 8px;
+      font-family: "Noto Sans CJK SC", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: #8a5a22;
+    }
+    .fine { color: rgba(255, 244, 220, 0.78); font-size: 14px; line-height: 1.55; }
+    .title-card .fine { margin-top: 12px; }
+    .pine-row { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; z-index: 0; }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 26px;
+      background: linear-gradient(180deg, #ffe7aa, #e6ad3a);
+      color: #3a2508;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 7px 0 var(--gold-deep), 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+    .btn:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--gold-deep); }
+    .music, .score {
+      border: 1px solid rgba(255, 224, 160, 0.4);
+      background: rgba(8, 16, 32, 0.45);
+      color: #ffe7a8;
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    .music { min-height: 44px; }
+    .score.pop { animation: pop 0.35s ease; }
+    @keyframes pop { 40% { transform: scale(1.12); } }
+
+    .game {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 12px 14px 16px;
+      display: grid;
+      grid-template-rows: auto minmax(420px, min(640px, calc(100dvh - 170px))) auto;
+      align-content: center;
+      gap: 10px;
+    }
+    .game.no-verse { grid-template-rows: auto minmax(420px, min(680px, calc(100dvh - 90px))); }
+    .topbar { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+    .brand { font-size: clamp(22px, 3vw, 32px); color: #ffe7a8; letter-spacing: 0.08em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
+    .pips { flex: 1; display: flex; justify-content: center; gap: 10px; }
+    .pip { display: flex; flex-direction: column; align-items: center; gap: 4px; color: rgba(255, 248, 230, 0.62); font-size: 12px; }
+    .pip span {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .pip i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); display: block; }
+    .pip.on { color: #ffe7a8; }
+    .pip.on i { background: #ffd76a; box-shadow: 0 0 8px #ffd76a; }
+    .pip.done i { background: #fff8e8; }
+    .score b { font-weight: 800; }
+
+    .stage {
+      position: relative;
+      height: 100%;
+      min-height: 380px;
+      border-radius: 22px;
+      overflow: auto;
+      border: 3px solid rgba(240, 210, 150, 0.38);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+      color: #fff8ee;
+      user-select: none;
+    }
+    .versebar {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      align-self: start;
+      background: rgba(246, 236, 212, 0.96);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 10px 14px;
+      max-height: 22vh;
+      overflow: auto;
+    }
+    .versebar .tag {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: #8a5a22;
+      padding-top: 6px;
+    }
+    #verseText { margin: 0; font-size: 17px; }
+    .ref { margin: 4px 0 0; font-size: 12px; letter-spacing: 0.08em; color: #8a5a22; font-family: "Noto Sans CJK SC", sans-serif; }
+
+    .scene-story, .scene-glory {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reading {
+      margin: 16px;
+      height: auto;
+      max-height: calc(100% - 32px);
+      width: min(640px, calc(100% - 32px));
+      overflow: auto;
+      background: rgba(246, 236, 212, 0.94);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 22px 18px;
+    }
+    .reading h2, .ending-copy h2, .overlay-card h2 { font-size: clamp(28px, 4vw, 40px); color: #6b3a22; text-align: center; letter-spacing: 0.08em; }
+    .reading .eyebrow { color: #a06a2c; text-align: center; }
+    .how {
+      background: rgba(120, 72, 24, 0.08);
+      border-left: 3px solid #e0a84a;
+      padding: 8px 12px;
+      border-radius: 0 12px 12px 0;
+    }
+    .reading .btn, .overlay-card .btn, .ending-copy .btn, .found-copy .btn { display: block; margin: 14px auto 4px; }
+
+    .scene-road { overflow: hidden; }
+    .scene-road {
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 230, 168, 0.38), transparent 18%),
+        linear-gradient(180deg, #12233d 0%, #3c4a63 38%, #9a7748 39%, #4a3524 100%);
+    }
+    .scene-inn {
+      background: linear-gradient(180deg, #102848 0%, #1d4468 46%, #2a241c 46%, #1a1612 100%);
+    }
+    .scene-manger {
+      background:
+        radial-gradient(circle at 50% 70%, rgba(255, 186, 90, 0.35), transparent 36%),
+        linear-gradient(180deg, #241910, #4a3422 70%, #2a1c12);
+    }
+    .scene-field {
+      background: linear-gradient(180deg, #0c2040 0%, #16324a 42%, #1d4634 43%, #163628 100%);
+    }
+    .scene-glory {
+      background: radial-gradient(circle at 50% 0%, #ffffff 0%, #d9ecff 18%, #a9d0f5 38%, #1a3d6e 78%);
+    }
+    .scene-magi {
+      background:
+        radial-gradient(circle at 70% 18%, rgba(255, 214, 120, 0.32), transparent 16%),
+        linear-gradient(180deg, #0c1c38 0%, #17405c 58%, #12384f 59%, #0d2638 100%);
+    }
+    .scene-end {
+      background: linear-gradient(180deg, #102848, #1a3348 40%, #14261c);
+    }
+    .scene-story {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(159, 216, 255, 0.2), transparent 30%),
+        linear-gradient(180deg, #102848, #1a3348);
+    }
+
+    .world { position: absolute; inset: 0; }
+    .lane {
+      position: absolute;
+      left: 8%; right: 8%; top: 20%; bottom: 0;
+      background-image:
+        repeating-linear-gradient(to bottom, rgba(255, 244, 214, 0.88) 0 14px, transparent 14px 32px),
+        linear-gradient(90deg, rgba(70, 46, 24, 0.45), rgba(196, 150, 86, 0.72) 18%, rgba(226, 190, 122, 0.88) 50%, rgba(196, 150, 86, 0.72) 82%, rgba(70, 46, 24, 0.45));
+      background-size: 7px 32px, 100% 100%;
+      background-repeat: repeat-y, no-repeat;
+      background-position: center 0, 0 0;
+      clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+      animation: lane 0.7s linear infinite;
+    }
+    @keyframes lane { to { background-position: center 32px, 0 0; } }
+    .town {
+      position: absolute;
+      left: 50%; top: 8%;
+      width: 180px; height: 70px;
+      transform-origin: 50% 100%;
+      transform: translateX(-50%) scale(0.7);
+    }
+    .town-star {
+      width: 22px; height: 22px;
+      margin: 0 auto 4px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px #ffd76a);
+    }
+    .town-houses { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 40px; }
+    .town-houses i { display: block; width: 22px; background: #d7c4a3; border-radius: 2px 2px 0 0; box-shadow: inset 0 -8px 0 #6b442c; }
+    .town-houses i:nth-child(1) { height: 22px; }
+    .town-houses i:nth-child(2) { height: 34px; width: 28px; }
+    .town-houses i:nth-child(3) { height: 18px; }
+    .hud { position: absolute; left: 14px; top: 12px; right: 14px; z-index: 3; }
+    .hud-label { font-size: 14px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+    .bar {
+      margin-top: 6px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 236, 190, 0.35);
+      overflow: hidden;
+    }
+    #barFill { height: 100%; width: 0; background: linear-gradient(90deg, #e6ad3a, #fff1c2); }
+    .player {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      width: 132px;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
+    }
+    .player.hurt { filter: brightness(1.6) saturate(0.6); }
+    .actor {
+      position: absolute;
+      width: 46px; height: 46px;
+      transform: translate(-50%, -50%);
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(255, 210, 100, 0.8));
+    }
+    .actor.rock { width: 58px; height: 46px; color: inherit; filter: none; }
+    .controls {
+      position: absolute;
+      left: 14px; right: 14px; bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 4;
+    }
+    .controls button {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 0;
+      font-size: 34px;
+      background: rgba(255, 224, 150, 0.95);
+      color: #3a2508;
+      box-shadow: 0 6px 0 var(--gold-deep);
+      touch-action: none;
+    }
+    .controls button:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--gold-deep); }
+    .toast {
+      position: absolute;
+      left: 50%; top: 18%;
+      transform: translateX(-50%);
+      background: rgba(10, 16, 28, 0.78);
+      color: #fff6df;
+      padding: 8px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+    .floater {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      color: #ffe7a3;
+      font-weight: 800;
+      z-index: 4;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      animation: floatup 0.7s ease forwards;
+    }
+    @keyframes floatup { to { transform: translate(-50%, -180%); opacity: 0; } }
+    .world.shake { animation: shake 0.28s linear; }
+    @keyframes shake {
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .overlay {
+      position: absolute; inset: 0;
+      background: rgba(6, 12, 24, 0.55);
+      display: grid; place-items: center;
+      z-index: 6;
+      padding: 16px;
+    }
+    .overlay-card {
+      width: min(440px, 100%);
+      background: linear-gradient(180deg, #f8efd8, #ead9b4);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 18px 16px;
+      text-align: center;
+    }
+
+    .scene-head { padding: 14px 16px 0; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+    .scene-head h2 { color: #ffe7a8; font-size: 28px; letter-spacing: 0.08em; }
+    .scene-head p { margin: 4px 0 0; font-size: 15px; }
+    .street {
+      position: absolute;
+      left: 0; right: 0; top: 78px; bottom: 92px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 18px;
+      padding: 10px 16px 0;
+    }
+    .house {
+      width: min(30%, 190px);
+      height: 78%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      position: relative;
+    }
+    .house .roof {
+      position: absolute;
+      top: 0; left: -6%; right: -6%;
+      height: 42px;
+      background: #4e3428;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+    .house .building {
+      position: absolute;
+      left: 0; right: 0; top: 36px; bottom: 0;
+      background: linear-gradient(180deg, #d37a58, #8e4034);
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 12px;
+      box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.12);
+    }
+    .house.stable { height: 64%; }
+    .house.stable .building { background: linear-gradient(180deg, #c49a62, #6e4a2c); }
+    .windows { display: flex; gap: 8px; margin-bottom: 10px; }
+    .windows i, .doorlight {
+      width: 16px; height: 22px;
+      background: #f6d98a;
+      box-shadow: 0 0 12px #f6d98a;
+      border-radius: 2px;
+    }
+    .door {
+      width: 32px; height: 42px;
+      background: #3a2418;
+      border-radius: 4px 4px 0 0;
+    }
+    .guide-star {
+      position: absolute;
+      left: 50%; top: -8px;
+      width: 28px; height: 28px;
+      transform: translateX(-50%);
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px #ffd76a);
+      animation: pulse 1.8s ease-in-out infinite;
+      z-index: 2;
+    }
+    .house.hinting .guide-star { transform: translateX(-50%) scale(1.2); }
+    .house.knocked .building { animation: knock 0.35s ease; }
+    @keyframes knock {
+      20% { transform: translateX(-3px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
+    }
+    .house.open .door { background: #f6d98a; box-shadow: 0 0 16px #f6d98a; }
+    .story-row {
+      position: absolute;
+      left: 12px; right: 12px; bottom: 12px;
+      background: rgba(8, 14, 24, 0.72);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .story-row p { margin: 0; font-size: 15px; }
+    .story-row .tag {
+      display: inline-block;
+      margin-right: 6px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #e7c98a;
+    }
+
+    .manger-layout {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      padding-bottom: 12px;
+    }
+    .crib-wrap { display: grid; place-items: center; position: relative; }
+    .crib {
+      width: min(340px, 78%);
+      min-height: 132px;
+      background: linear-gradient(180deg, #f0d093, #c48a3c);
+      border-radius: 12px 12px 18px 18px;
+      box-shadow: inset 0 -14px 0 rgba(90, 50, 10, 0.25), 0 14px 0 #6a4018;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px 22px;
+      position: relative;
+    }
+    .chip {
+      background: rgba(255, 248, 230, 0.9);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 13px;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      min-height: 28px;
+      margin-bottom: 8px;
+    }
+    .baby { width: 168px; filter: drop-shadow(0 10px 8px rgba(60, 30, 8, 0.28)); }
+    .baby svg { width: 100%; height: auto; display: block; }
+    .halo {
+      position: absolute;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      left: 50%; top: 42%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 220, 140, 0.75), transparent 68%);
+      pointer-events: none;
+    }
+    .item-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 0 12px; }
+    .item-btn, .chest {
+      border: 0;
+      border-radius: 14px;
+      background: rgba(255, 246, 220, 0.94);
+      color: var(--ink);
+      min-width: 108px;
+      min-height: 64px;
+      padding: 8px 10px;
+    }
+    .item-btn:disabled { opacity: 0.45; }
+    .item-btn b, .chest b { display: block; font-size: 16px; }
+    .item-btn span, .chest span { display: block; font-size: 12px; color: #6d5434; }
+    .finish-note { text-align: center; padding: 8px 16px 0; font-size: 15px; }
+
+    .flock { position: absolute; inset: 0; }
+    .pen {
+      position: absolute;
+      right: 5%; top: 14%; bottom: 16%;
+      width: 20%;
+      border: 4px solid #e6d3ae;
+      border-radius: 12px;
+      box-shadow: inset 0 0 0 2px rgba(90, 60, 20, 0.25);
+      background: rgba(255, 236, 190, 0.08);
+    }
+    .pen span {
+      position: absolute;
+      left: 50%; bottom: 6px;
+      transform: translateX(-50%);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+    }
+    .sheep {
+      position: absolute;
+      width: 78px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.3));
+    }
+    .sheep.penned { width: 56px; }
+    .sheep-count {
+      position: absolute;
+      left: 14px; top: 12px;
+      background: rgba(8, 16, 28, 0.55);
+      border-radius: 999px;
+      padding: 6px 12px;
+      z-index: 2;
+    }
+
+    .found {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .magi-layout {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .magi-top, .gift-row { padding: 8px 16px; }
+    .magi-top h2 { color: #ffe7a8; font-size: 28px; letter-spacing: 0.08em; }
+    .gift-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; align-items: end; padding-bottom: 8px; }
+    .chest { min-width: 120px; transition: transform 0.2s ease; }
+    .chest.given {
+      background: linear-gradient(180deg, #fff1c2, #e6ad3a);
+      transform: translateY(-8px);
+    }
+    .chest.shake { animation: shake 0.28s linear; }
+    .magi-art {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      width: min(520px, 94%);
+      margin: 0 auto;
+      min-height: 160px;
+    }
+    .found-art { padding: 12px 12px 0; }
+    .magi-art svg, .found-art svg, .ending-art svg {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      display: block;
+      border-radius: 12px;
+    }
+    .found-copy { padding: 4px 16px 14px; text-align: center; }
+    .found-copy h2 { color: #ffe7a8; }
+
+    .ending { height: 100%; overflow: auto; }
+    .ending-art {
+      padding: 12px 12px 0;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .ending-copy {
+      margin: 8px 12px 12px;
+      background: rgba(246, 236, 212, 0.96);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 12px 16px 16px;
+      text-align: center;
+    }
+    .keyverse { font-size: 22px; color: #7a2e24; margin: 8px 0 0; }
+    .score-hero { margin: 8px 0; }
+    .score-hero b {
+      font-family: "STXinwei", "华文新魏", serif;
+      font-size: 54px;
+      font-weight: 400;
+      color: #a06a2c;
+      line-height: 1;
+    }
+    .bless { font-size: 20px; color: #7a2e24; }
+
+    .svg-star { display: block; width: 100%; height: 100%; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 720px) {
+      html { font-size: 16px; }
+      .pip span { display: none; }
+      .brand { font-size: 20px; }
+      .ending-art { grid-template-columns: 1fr; }
+      .street { gap: 8px; }
+      .controls button { width: 64px; height: 64px; }
+      .title-card .music {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 6;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div id="starfield"></div>
+    <i class="tw" style="left:12%;top:16%"></i>
+    <i class="tw" style="left:28%;top:8%"></i>
+    <i class="tw" style="left:63%;top:12%"></i>
+    <i class="tw" style="left:78%;top:22%"></i>
+    <i class="tw" style="left:88%;top:9%"></i>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div id="app"></div>
+<script>
+    "use strict";
+
+    const ROAD_SECONDS = 15;
+    const VERSES = {
+      roadIntro: {
+        ref: "使徒行传 9:1",
+        text: "「扫罗仍然向主的门徒口吐威吓凶杀的话，去见大祭司，求文书给大马士革的各会堂。」"
+      },
+      journey: {
+        ref: "使徒行传 9:1",
+        text: "「若是找着信奉这道的人，无论男女，都准他捆绑带到耶路撒冷。」"
+      },
+      damascus: {
+        ref: "使徒行传 9:5",
+        text: "「他说：主啊，你是谁？主说：我就是你所逼迫的耶稣。」"
+      },
+      blindIntro: {
+        ref: "使徒行传 9:9",
+        text: "「他三日不能看见，也不吃，也不喝。」"
+      },
+      house: {
+        ref: "使徒行传 9:10",
+        text: "「当下，在大马士革有一个门徒，名叫亚拿尼亚。主在异象中对他说：亚拿尼亚。」"
+      },
+      healing: {
+        ref: "使徒行传 9:18",
+        text: "「扫罗的眼睛上，好像有鳞立刻掉下来，他就能看见。」"
+      },
+      disciplesIntro: {
+        ref: "使徒行传 9:22",
+        text: "「扫罗越发有能力，驳倒大马士革的犹太人，证明耶稣是基督。」"
+      },
+      disciples: {
+        ref: "使徒行传 9:20",
+        text: "「扫罗在会堂里宣传耶稣，说他是神的儿子。」"
+      },
+      escape: {
+        ref: "哥林多后书 11:33",
+        text: "「有人用筐子从窗户把我缒下城墙，逃脱他的手。」"
+      },
+      hardship: {
+        ref: "哥林多后书 12:9",
+        text: "「我的恩典够你用的，因为我的能力是在人的软弱上显得完全。」"
+      },
+      vessels: {
+        ref: "使徒行传 9:15",
+        text: "「扫罗是所拣选的器皿，要在外邦人和君王并以色列人面前宣扬我的名。」"
+      }
+    };
+
+    const PIPS = [
+      { scenes: ["roadIntro", "journey"], label: "逼迫" },
+      { scenes: ["damascus", "blindIntro", "house", "healing"], label: "光照" },
+      { scenes: ["disciplesIntro", "disciples"], label: "门徒" },
+      { scenes: ["escape", "hardship"], label: "远行" },
+      { scenes: ["vessels"], label: "器皿" }
+    ];
+
+    const ANANIAS_ITEMS = [
+      { name: "亚拿尼亚按手", short: "按手" },
+      { name: "鳞片立刻掉下", short: "鳞片" },
+      { name: "奉主名受洗", short: "受洗" },
+      { name: "吃饭，得着力量", short: "饭食" }
+    ];
+
+    const VESSELS = [
+      { id: "gentiles", name: "外邦人", hint: "远方各族的人" },
+      { id: "kings", name: "君王", hint: "坐在宝座上的人" },
+      { id: "israel", name: "以色列人", hint: "他自己的人" }
+    ];
+
+    const SCENE_CLASS = {
+      roadIntro: "scene-story",
+      journey: "scene-road",
+      damascus: "scene-glory",
+      blindIntro: "scene-story",
+      house: "scene-inn",
+      healing: "scene-manger",
+      disciplesIntro: "scene-story",
+      disciples: "scene-field",
+      escape: "scene-magi",
+      hardship: "scene-inn",
+      vessels: "scene-magi",
+      ending: "scene-end"
+    };
+
+    const state = { scene: "title", score: 0 };
+    const input = { left: false, right: false };
+    const audio = { ctx: null, enabled: false, unlocked: false, timer: null };
+    const timers = [];
+    let loopToken = 0;
+    let journey = null;
+    let sheepRun = null;
+    let toastTimer = 0;
+
+    const MELODY = [
+      [62, 1], [65, 1], [67, 2],
+      [69, 3],
+      [67, 1], [65, 1], [62, 2],
+      [60, 3],
+      [62, 1], [64, 1], [65, 2],
+      [67, 2],
+      [69, 1], [67, 1], [64, 2],
+      [62, 4]
+    ];
+
+    const app = document.getElementById("app");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) document.body.classList.add("reduce");
+
+    function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+    function on(id, ev, fn) {
+      const node = document.getElementById(id);
+      if (node) node.addEventListener(ev, fn);
+    }
+
+    function later(fn, ms) {
+      const id = setTimeout(fn, ms);
+      timers.push(id);
+      return id;
+    }
+
+    function halt() {
+      loopToken += 1;
+      timers.splice(0).forEach(clearTimeout);
+    }
+
+    function readBest() {
+      try { return Number(localStorage.getItem("damascus-light-best") || 0); }
+      catch (e) { return 0; }
+    }
+
+    function writeBest(n) {
+      try { localStorage.setItem("damascus-light-best", String(n)); }
+      catch (e) { /* 本地文件打开时，个别浏览器会拒绝存储 */ }
+    }
+
+    function starSVG() {
+      return '<svg viewBox="0 0 100 100" class="svg-star" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="24"/><line x1="50" y1="76" x2="50" y2="94"/><line x1="6" y1="50" x2="24" y2="50"/><line x1="76" y1="50" x2="94" y2="50"/><line x1="19" y1="19" x2="31" y2="31"/><line x1="69" y1="69" x2="81" y2="81"/><line x1="81" y1="19" x2="69" y2="31"/><line x1="31" y1="69" x2="19" y2="81"/></g><circle cx="50" cy="50" r="14" fill="currentColor"/></svg>';
+    }
+
+    function scrollSVG() {
+      return '<svg viewBox="0 0 60 46" aria-hidden="true"><ellipse cx="30" cy="41" rx="22" ry="4" fill="rgba(0,0,0,.25)"/><rect x="10" y="8" width="40" height="30" rx="3" fill="#f4e2b8"/><path d="M10 8 q-6 0 -6 5 v18 q0 5 6 5" fill="#e7cf9c"/><path d="M50 8 q6 0 6 5 v18 q0 5 -6 5" fill="#e7cf9c"/><path d="M18 16 h24 M18 23 h24 M18 30 h16" stroke="#b98b4a" stroke-width="2" stroke-linecap="round"/><rect x="8" y="5" width="44" height="5" rx="2.5" fill="#c99a52"/></svg>';
+    }
+
+    function rockSVG() {
+      return '<svg viewBox="0 0 80 60" aria-hidden="true"><ellipse cx="40" cy="50" rx="26" ry="6" fill="rgba(0,0,0,.25)"/><path d="M14 46 L24 22 L40 14 L58 24 L68 46 Z" fill="#8d97a3"/><path d="M24 22 L40 14 L44 28 L30 32 Z" fill="#c5ced6"/></svg>';
+    }
+
+    function babySVG() {
+      return '<svg viewBox="0 0 170 100" role="img" aria-label="眼睛蒙住的扫罗"><ellipse cx="86" cy="92" rx="46" ry="6" fill="rgba(60,30,10,.18)"/><path d="M46 92 Q52 52 86 50 Q120 52 126 92 Z" fill="#425c78"/><circle cx="86" cy="34" r="20" fill="#e8b894"/><path d="M66 30 Q86 8 106 30 Q98 22 86 26 Q74 22 66 30" fill="#4a3328"/><path d="M70 43 Q86 51 102 43 L102 54 Q86 60 70 54 Z" fill="#e8dcc4"/><path d="M70 43 L102 54 M102 43 L70 54" stroke="#b8a98f" stroke-width="1.5"/><path d="M80 68 q6 4 12 0" stroke="#c98d78" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+    }
+
+    function seerSVG() {
+      return '<svg viewBox="0 0 170 100" role="img" aria-label="重新看见的保罗"><ellipse cx="86" cy="92" rx="46" ry="6" fill="rgba(60,30,10,.18)"/><path d="M46 92 Q52 52 86 50 Q120 52 126 92 Z" fill="#425c78"/><circle cx="86" cy="34" r="20" fill="#f0c4a1"/><path d="M66 30 Q86 8 106 30 Q98 22 86 26 Q74 22 66 30" fill="#4a3328"/><path d="M72 60 Q86 80 100 60 Q86 70 72 60" fill="#5b3f30"/><circle cx="78" cy="34" r="2" fill="#2a2118"/><circle cx="94" cy="34" r="2" fill="#2a2118"/><path d="M74 29 q4 -2 8 0 M90 29 q4 -2 8 0" stroke="#4a3328" stroke-width="1.6" fill="none"/><path d="M80 48 q6 4 12 0" stroke="#b87b66" stroke-width="1.6" fill="none" stroke-linecap="round"/><line x1="132" y1="14" x2="132" y2="86" stroke="#e8dcc4" stroke-width="3" stroke-linecap="round"/></svg>';
+    }
+
+    function sheepSVG() {
+      return '<svg viewBox="0 0 64 70" aria-hidden="true"><ellipse cx="32" cy="65" rx="18" ry="4" fill="rgba(0,0,0,.25)"/><circle cx="32" cy="16" r="9" fill="#e8b894"/><path d="M23 14 Q32 4 41 14 Q36 10 32 13 Q28 10 23 14" fill="#4a3328"/><path d="M20 60 Q22 30 32 28 Q42 30 44 60 Z" fill="#d9c9a8"/><path d="M44 34 L54 20" stroke="#e8b894" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="18" r="3" fill="#f0c4a1"/><path d="M20 34 L12 46" stroke="#e8b894" stroke-width="5" stroke-linecap="round"/></svg>';
+    }
+
+    function travelerSVG() {
+      return '<svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="76" cy="100" rx="38" ry="6" fill="rgba(0,0,0,.25)"/><circle cx="78" cy="34" r="11" fill="#e8b894"/><path d="M66 30 Q78 12 90 30 Q82 24 78 28 Q72 24 66 30" fill="#3a2a22"/><path d="M66 42 Q78 50 90 42 L90 52 Q78 60 66 52 Z" fill="#4a3328"/><path d="M58 92 Q60 50 78 48 Q96 50 98 92 Z" fill="#3f5d7a"/><path d="M96 58 L118 50" stroke="#e8b894" stroke-width="7" stroke-linecap="round"/><rect x="112" y="38" width="26" height="12" rx="6" fill="#d9c9a8" transform="rotate(-12 112 38)"/><path d="M60 56 L44 76" stroke="#e8b894" stroke-width="7" stroke-linecap="round"/><line x1="42" y1="70" x2="42" y2="102" stroke="#8b6244" stroke-width="3" stroke-linecap="round"/><rect x="66" y="90" width="7" height="12" rx="3" fill="#3a2a22"/><rect x="86" y="90" width="7" height="12" rx="3" fill="#3a2a22"/></svg>';
+    }
+
+    function stableSVG() {
+      return '<svg viewBox="0 0 760 420" role="img" aria-label="大马士革城墙，门徒用筐子把扫罗缒下去"><rect width="760" height="420" fill="#0d1d33"/><circle cx="80" cy="50" r="1.4" fill="#fff"/><circle cx="200" cy="90" r="1.2" fill="#fff"/><circle cx="690" cy="60" r="1.5" fill="#fff"/><g stroke="#ffe08a" stroke-width="3" stroke-linecap="round"><line x1="560" y1="16" x2="560" y2="34"/><line x1="560" y1="70" x2="560" y2="88"/><line x1="516" y1="52" x2="534" y2="52"/><line x1="586" y1="52" x2="604" y2="52"/><line x1="529" y1="21" x2="541" y2="33"/><line x1="579" y1="71" x2="591" y2="83"/><line x1="591" y1="21" x2="579" y2="33"/><line x1="541" y1="71" x2="529" y2="83"/></g><circle cx="560" cy="52" r="9" fill="#ffe08a"/><rect x="0" y="120" width="760" height="300" fill="#8a6a48"/><g fill="#a1815d"><rect x="0" y="120" width="80" height="22"/><rect x="160" y="120" width="80" height="22"/><rect x="320" y="120" width="80" height="22"/><rect x="480" y="120" width="80" height="22"/><rect x="640" y="120" width="80" height="22"/></g><path d="M0 170 H760 M0 230 H760 M0 290 H760 M0 350 H760 M120 120 V420 M280 120 V420 M440 120 V420 M600 120 V420" stroke="#6f5337" stroke-width="3"/><rect x="300" y="250" width="70" height="90" rx="6" fill="#3a2a1c"/><line x1="340" y1="112" x2="340" y2="286" stroke="#e6d3ae" stroke-width="4"/><path d="M312 282 Q340 300 368 282 L362 330 Q340 344 318 330 Z" fill="#b98b4a"/><circle cx="340" cy="256" r="10" fill="#e8b894"/><path d="M330 264 Q340 274 350 264 L348 282 L332 282 Z" fill="#3f5d7a"/><circle cx="392" cy="240" r="9" fill="#e8b894"/><path d="M382 248 Q392 258 402 248 L398 288 L386 288 Z" fill="#8c2f39"/></svg>';
+    }
+
+    function magiSVG() {
+      return '<svg viewBox="0 0 520 420" role="img" aria-label="保罗在海边宣讲，远处有船"><rect width="520" height="420" fill="#14243c"/><circle cx="50" cy="40" r="1.3" fill="#fff"/><circle cx="470" cy="60" r="1.2" fill="#fff"/><path d="M0 300 Q130 280 260 300 T520 300 V420 H0 Z" fill="#1d4a63"/><path d="M0 330 Q130 312 260 332 T520 328 V420 H0 Z" fill="#15384f"/><path d="M340 300 L470 300 L450 324 L360 324 Z" fill="#5c4028"/><line x1="404" y1="300" x2="404" y2="228" stroke="#d9c9a8" stroke-width="4"/><path d="M408 236 L458 292 L408 292 Z" fill="#e8dcc4"/><circle cx="120" cy="242" r="13" fill="#e8b894"/><path d="M90 320 Q100 260 120 258 Q140 260 150 320 Z" fill="#3f5d7a"/><path d="M150 274 L186 246" stroke="#e8b894" stroke-width="8" stroke-linecap="round"/><circle cx="190" cy="242" r="4" fill="#f0c4a1"/><path d="M96 280 L64 310" stroke="#e8b894" stroke-width="8" stroke-linecap="round"/><line x1="240" y1="220" x2="240" y2="318" stroke="#c9a15a" stroke-width="3"/><circle cx="240" cy="212" r="10" fill="#ffe08a" opacity=".75"/></svg>';
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1400);
+    }
+
+    function setVerse(text, ref) {
+      const t = document.getElementById("verseText");
+      const r = document.getElementById("verseRef");
+      if (t) t.textContent = text;
+      if (r) r.textContent = ref;
+    }
+
+    function unlockAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audio.ctx) audio.ctx = new AC();
+      audio.unlocked = true;
+      audio.ctx.resume();
+    }
+
+    function midiToFreq(m) {
+      return 440 * Math.pow(2, (m - 69) / 12);
+    }
+
+    function playTone(freq, dur, type, gain) {
+      if (!audio.ctx || !audio.unlocked || !freq) return;
+      const t0 = audio.ctx.currentTime;
+      const osc = audio.ctx.createOscillator();
+      const amp = audio.ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      amp.gain.setValueAtTime(0.0001, t0);
+      amp.gain.exponentialRampToValueAtTime(gain, t0 + 0.03);
+      amp.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(amp);
+      amp.connect(audio.ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+
+    function chime(freq, dur) {
+      playTone(freq || 784, dur || 0.32, "sine", 0.06);
+    }
+
+    function chimeChord() {
+      chime(523, 0.42);
+      setTimeout(() => chime(659, 0.42), 90);
+      setTimeout(() => chime(784, 0.5), 180);
+    }
+
+    function stopMelody() {
+      if (audio.timer) clearTimeout(audio.timer);
+      audio.timer = null;
+    }
+
+    function scheduleMelody(step) {
+      if (!audio.enabled) return;
+      const pair = MELODY[step % MELODY.length];
+      const midi = pair[0];
+      const beats = pair[1];
+      if (midi) playTone(midiToFreq(midi), Math.min(1.3, beats * 0.42), "triangle", 0.045);
+      audio.timer = setTimeout(() => scheduleMelody(step + 1), beats * 430);
+    }
+
+    function syncMusicButton() {
+      const btn = document.getElementById("musicBtn");
+      if (!btn) return;
+      btn.textContent = audio.enabled ? "暂停" : "音乐";
+      btn.setAttribute("aria-pressed", audio.enabled ? "true" : "false");
+      btn.setAttribute("aria-label", audio.enabled ? "暂停音乐" : "播放旷野的旋律");
+    }
+
+    function toggleMusic() {
+      unlockAudio();
+      audio.enabled = !audio.enabled;
+      stopMelody();
+      if (audio.enabled) scheduleMelody(0);
+      syncMusicButton();
+    }
+
+    function addScore(n) {
+      state.score += n;
+      const el = document.getElementById("score");
+      if (!el) return;
+      el.textContent = String(state.score);
+      const pill = el.closest(".score");
+      if (!pill) return;
+      pill.setAttribute("aria-label", "恩典 " + state.score);
+      pill.classList.remove("pop");
+      void pill.offsetWidth;
+      pill.classList.add("pop");
+    }
+
+    function floatText(x, y, text) {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+      const el = document.createElement("div");
+      el.className = "floater";
+      el.textContent = text;
+      el.style.left = x + "%";
+      el.style.top = y + "%";
+      stage.appendChild(el);
+      setTimeout(() => el.remove(), 700);
+    }
+
+    function pipsHTML() {
+      const idx = state.scene === "ending"
+        ? PIPS.length
+        : PIPS.findIndex((p) => p.scenes.includes(state.scene));
+      return PIPS.map((p, i) => {
+        const cls = i < idx ? "done" : i === idx ? "on" : "";
+        return '<span class="pip ' + cls + '"><i></i><span>' + p.label + "</span></span>";
+      }).join("");
+    }
+
+    function verseBarHTML() {
+      const verse = VERSES[state.scene];
+      if (!verse) return "";
+      return '<aside class="versebar" aria-label="经文"><div class="tag">经文</div><div><p class="scripture" id="verseText">' +
+        verse.text + '</p><p class="ref" id="verseRef">' + verse.ref + "</p></div></aside>";
+    }
+
+    function button(label, id) {
+      return '<button type="button" class="btn primary" id="' + id + '" data-enter="1">' + label + "</button>";
+    }
+
+    function titleHTML() {
+      const best = readBest();
+      const bestLine = best ? '<p class="fine">走得最远的一次：' + best + " 点恩典</p>" : "";
+      return '<div class="title-wrap"><div class="title-card">' +
+        '<button type="button" class="music" id="musicBtn">音乐</button>' +
+        '<div class="star-wrap"><div class="rays" aria-hidden="true"></div>' + starSVG() + "</div>" +
+        '<p class="eyebrow">使徒行传 · 扫罗与保罗</p>' +
+        "<h1>大马士革的光</h1>" +
+        "<p class=\"lede\">从逼迫者到使徒，走过使徒行传的那些日子。</p>" +
+        '<blockquote class="scripture"><p>「扫罗！扫罗！你为什么逼迫我？」</p><footer>使徒行传 9:4</footer></blockquote>' +
+        button("开始旅程", "startBtn") +
+        '<p class="fine">用左右方向键，或画面上的圆按钮移动。接住文书，躲开石头。音乐按钮会轻轻哼唱一段旷野的旋律。<br>经文引自圣经和合本。</p>' +
+        bestLine +
+        "</div>" +
+        '<svg class="pine-row" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M0 160 V96 H90 V70 H150 V96 H260 V60 H330 V96 H470 V80 H540 V110 H700 V70 H780 V100 H900 V84 H980 V160 Z" fill="#123a33"/>' +
+        '<path d="M0 160 V118 H120 V96 H210 V124 H360 V100 H450 V128 H620 V104 H720 V126 H880 V110 H1010 V160 Z" fill="#0c2b27"/>' +
+        "</svg></div>";
+    }
+
+    function roadIntroHTML() {
+      return '<div class="reading"><p class="eyebrow">第一章</p><h2>逼迫者扫罗</h2>' +
+        "<p>司提反被人用石头打的时候，扫罗也喜悦他被害。从那天起，他四处捉拿信耶稣的人，口吐威吓凶杀的话。他去求大祭司写了文书，带着人往大马士革去。</p>" +
+        '<p class="how">按住画面下方的左右圆钮，或用键盘的 ← →。接住路上的文书，躲开飞来的石头。他不知道，正午的光已经在前面等他。</p>' +
+        button("带着文书出发", "goJourney") + "</div>";
+    }
+
+    function journeyHTML() {
+      return '<div id="world" class="world"><div class="lane" aria-hidden="true"></div>' +
+        '<div id="town" class="town" aria-hidden="true"><div class="town-star">' + starSVG() +
+        '</div><div class="town-houses"><i></i><i></i><i></i></div></div>' +
+        '<div id="actors"></div><div id="player" class="player">' + travelerSVG() + "</div></div>" +
+        '<div class="hud"><div class="hud-label">前往大马士革</div>' +
+        '<div class="bar" id="roadBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="前往大马士革的进度"><div id="barFill"></div></div></div>' +
+        '<div id="toast" class="toast" aria-live="polite"></div>' +
+        '<div class="controls"><button type="button" id="btnLeft" aria-label="向左">←</button>' +
+        '<button type="button" id="btnRight" aria-label="向右">→</button></div>';
+    }
+
+    function damascusHTML() {
+      return '<div class="reading scripture"><p class="eyebrow">使徒行传 9:3–6</p><h2>扫罗！扫罗！</h2>' +
+        "<p>扫罗行路，将到大马士革，忽然天上发光，四面照着他。他就仆倒在地。</p>" +
+        "<p>「扫罗！扫罗！你为什么逼迫我？」</p>" +
+        "<p>「主啊，你是谁？」他说，「我就是你所逼迫的耶稣。」</p>" +
+        "<p>扫罗战战兢兢地说：「主啊，你要我做什么？」主对他说：「起来！进城去，你所要做的事，必有人告诉你。」</p>" +
+        '<p class="bless">那光还在，声音却已经住了。</p>' +
+        button("被人领进大马士革", "toBlind") + "</div>";
+    }
+
+    function blindIntroHTML() {
+      return '<div class="reading"><p class="eyebrow">第二章</p><h2>三日看不见</h2>' +
+        "<p>扫罗从地上起来，睁开眼睛，竟不能看见。有人拉着他的手，领他进了大马士革。他三日不能看见，也不吃，也不喝。</p>" +
+        "<p>城里有一个门徒，名叫亚拿尼亚。主在异象中对他说：「亚拿尼亚。」他回答说：「主，我在这里。」</p>" +
+        '<p class="how">主又对他说：「扫罗是所拣选的器皿。」去吧，找着那一家。</p>' +
+        button("去找那一家", "toHouse") + "</div>";
+    }
+
+    function houseButton(id, name, chosen) {
+      const light = chosen ? '<div class="guide-star">' + starSVG() + "</div>" : "";
+      return '<button type="button" class="house' + (chosen ? " stable" : "") + '" data-door="' + id + '" aria-label="' + name + '">' +
+        light + '<div class="roof"></div><div class="building"><div class="windows"><i></i><i></i></div><div class="door"></div><strong>' +
+        name + "</strong></div></button>";
+    }
+
+    function houseHTML() {
+      return '<div class="scene-head"><h2>找着那一家</h2><p>有人拉着扫罗的手。亚拿尼亚也在找他。点一点屋子，跟着屋顶的光。</p></div>' +
+        '<div class="street">' +
+        houseButton("synagogue", "会堂", false) +
+        houseButton("inn", "城门旅店", false) +
+        houseButton("judas", "犹大家的客房", true) +
+        "</div>" +
+        '<div class="story-row"><p><span class="tag">故事</span><span id="dialogue">扫罗三日不看见，正等在主所吩咐的地方。</span></p><div id="nextSlot"></div></div>' +
+        '<div id="toast" class="toast" aria-live="polite"></div>';
+    }
+
+    function healingHTML() {
+      const items = ANANIAS_ITEMS.map((item) =>
+        '<button type="button" class="item-btn" data-item="' + item.short + '"><b>' + item.name + "</b></button>"
+      ).join("");
+      return '<div class="manger-layout"><div class="scene-head"><h2>鳞片掉下来</h2><p>点一点这四件事，扫罗的眼睛就能看见。</p></div>' +
+        '<div class="crib-wrap"><div id="cribItems" class="chip-row"></div><div class="halo" id="halo" hidden></div><div class="crib" id="crib"><div class="baby" id="baby" hidden>' +
+        babySVG() + "</div></div></div>" +
+        '<div class="item-row" id="itemRow">' + items + "</div>" +
+        '<div class="finish-note" id="finishNote" hidden><p>亚拿尼亚把手按在扫罗身上。扫罗立刻能看见，起来受了洗，吃饭，体力就恢复了。</p>' +
+        button("去会见门徒", "toDisciplesIntro") + "</div></div>";
+    }
+
+    function disciplesIntroHTML() {
+      return '<div class="reading"><p class="eyebrow">第三章</p><h2>在各会堂里宣讲</h2>' +
+        "<p>扫罗和大马士革的门徒同住了些日子。他就在各会堂里宣传耶稣，说他是神的儿子。从前他要捆绑的人，如今他要一个一个找回来。</p>" +
+        '<p class="how">点一一点散落的门徒，把他们领进右边的教会。人都聚齐以后，头一回的试炼也近了。</p>' +
+        button("开始寻找", "goDisciples") + "</div>";
+    }
+
+    function disciplesHTML() {
+      return '<div class="sheep-count">门徒 <span id="sheepCount">0 / 5</span></div>' +
+        '<div class="pen"><span>教会</span></div><div id="flock" class="flock"></div>' +
+        '<div id="toast" class="toast" aria-live="polite"></div>';
+    }
+
+    function escapeHTML() {
+      return '<div class="found"><div class="found-art">' + stableSVG() + "</div>" +
+        '<div class="found-copy"><h2>从筐子里下去</h2>' +
+        "<p>过了些日子，犹太人商议要杀扫罗。他知道了，门徒也知道了。</p>" +
+        '<p id="foundLine" hidden>他们夜间用筐子把他从城墙缒下去，他就逃出了大马士革。</p>' +
+        button("继续听后来的事", "toHardship") + "</div></div>";
+    }
+
+    function hardshipHTML() {
+      return '<div class="reading"><p class="eyebrow">第四章 · 旷野与海</p><h2>刺与风浪</h2>' +
+        "<p>有一根刺加在保罗身上，他三次求主叫它离开。主却说：「我的恩典够你用的，因为我的能力是在人的软弱上显得完全。」</p>" +
+        "<p>后来他坐船往罗马去，遇上暴风。船被浪打坏了，众人却都上了岸，到了马耳他岛。他被锁在罗马的屋里两年，仍旧放胆讲论神的国。</p>" +
+        '<p class="bless">「所以我宁愿夸耀自己的软弱，好叫基督的能力覆庇我。」</p>' +
+        button("作所拣选的器皿", "toVessels") + "</div>";
+    }
+
+    function vesselsHTML() {
+      const chests = VESSELS.slice().sort(() => Math.random() - 0.5).map((vessel) =>
+        '<button type="button" class="chest" data-gift="' + vessel.id + '"><b>' + vessel.name + "</b><span>" + vessel.hint + "</span></button>"
+      ).join("");
+      return '<div class="magi-layout"><div class="magi-top"><p class="eyebrow">使徒行传 9:15</p><h2>所拣选的器皿</h2>' +
+        "<p>主对亚拿尼亚说：「你去吧！扫罗是所拣选的器皿，要在外邦人和君王并以色列人面前宣扬我的名。」</p>" +
+        '<p class="ref">按这句经文里的顺序，依次点一点。</p></div>' +
+        '<div class="magi-art">' + magiSVG() + "</div>" +
+        '<div><p id="giftPrompt" class="scene-head">先看底下的经文，按句子里的顺序来。</p>' +
+        '<div class="gift-row" id="giftRow">' + chests + "</div>" +
+        '<div id="nextSlot" hidden style="text-align:center;padding-bottom:12px">' + button("走向罗马", "toEnd") + "</div></div></div>" +
+        '<div id="toast" class="toast" aria-live="polite"></div>';
+    }
+
+    function endingHTML() {
+      const best = readBest();
+      const line = state.score > best
+        ? "这是走得最远的一次。"
+        : best > state.score
+          ? "走得最远的一次是 " + best + " 点恩典。"
+          : "";
+      writeBest(Math.max(best, state.score));
+      return '<div class="ending"><div class="ending-art"><div>' + stableSVG() +
+        '<p class="fine" style="text-align:center;margin:6px 0 0">城墙 · 使徒行传 9 章</p></div><div>' + magiSVG() +
+        '<p class="fine" style="text-align:center;margin:6px 0 0">海路与罗马 · 使徒行传 27–28 章</p></div></div>' +
+        '<div class="ending-copy scripture"><h2>那美好的仗</h2>' +
+        '<p class="keyverse">「那美好的仗我已经打过了，当跑的路我已经跑尽了，所信的道我已经守住了。」</p><p class="ref">提摩太后书 4:7</p>' +
+        "<p>从大马士革路上的那道强光，到罗马锁链里的最后几封信，他没有回头。</p>" +
+        "<p>「从此以后，有公义的冠冕为我存留，不但赐给我，也赐给凡爱慕他显现的人。」</p><p class=\"ref\">提摩太后书 4:8</p>" +
+        '<div class="score-hero"><b>' + state.score + '</b><div>点恩典</div></div>' +
+        (line ? "<p>" + line + "</p>" : "") +
+        '<p class="bless">「我的恩典够你用的。」</p><p class="ref">哥林多后书 12:9</p>' +
+        "<p>愿那光照过扫罗，也照在你心里。</p>" +
+        button("再走一遍", "replay") +
+        '<p class="ref">经文引自圣经和合本</p></div></div>';
+    }
+
+    function stageInner() {
+      switch (state.scene) {
+        case "roadIntro": return roadIntroHTML();
+        case "journey": return journeyHTML();
+        case "damascus": return damascusHTML();
+        case "blindIntro": return blindIntroHTML();
+        case "house": return houseHTML();
+        case "healing": return healingHTML();
+        case "disciplesIntro": return disciplesIntroHTML();
+        case "disciples": return disciplesHTML();
+        case "escape": return escapeHTML();
+        case "hardship": return hardshipHTML();
+        case "vessels": return vesselsHTML();
+        case "ending": return endingHTML();
+        default: return "";
+      }
+    }
+
+    function shellHTML() {
+      const verse = VERSES[state.scene];
+      return '<div class="game' + (verse ? "" : " no-verse") + '"><header class="topbar"><div class="brand">大马士革的光</div><nav class="pips" aria-label="进度">' +
+        pipsHTML() + '</nav><div class="score" aria-label="恩典 ' + state.score + '">✦ <b id="score">' + state.score +
+        '</b></div><button type="button" class="music" id="musicBtn">音乐</button></header><main id="stage" class="stage ' +
+        (SCENE_CLASS[state.scene] || "") + '">' + stageInner() + "</main>" + verseBarHTML() + "</div>";
+    }
+
+    function bindHold(id, key) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const press = (down) => { input[key] = down; };
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        try { btn.setPointerCapture(e.pointerId); } catch (err) { /* 某些环境不支持捕获 */ }
+        press(true);
+      });
+      btn.addEventListener("pointerup", () => press(false));
+      btn.addEventListener("pointercancel", () => press(false));
+    }
+
+    function setupJourney() {
+      const token = loopToken;
+      journey = { progress: 0, playerX: 50, items: [], seq: 1, spawnIn: 1.1, invuln: 0, over: false, lastX: 50 };
+      bindHold("btnLeft", "left");
+      bindHold("btnRight", "right");
+      let last = 0;
+      const loop = (t) => {
+        if (token !== loopToken || !journey || journey.over) return;
+        if (!last) {
+          last = t;
+          requestAnimationFrame(loop);
+          return;
+        }
+        const dt = Math.min(0.033, (t - last) / 1000);
+        last = t;
+        if (stepJourney(dt, token)) return;
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    function stepJourney(dt, token) {
+      let dir = 0;
+      if (input.left && !input.right) dir = -1;
+      if (input.right && !input.left) dir = 1;
+      journey.playerX = clamp(journey.playerX + dir * 62 * dt, 10, 90);
+      const player = document.getElementById("player");
+      if (player) player.style.left = journey.playerX + "%";
+
+      journey.progress = Math.min(1, journey.progress + dt / ROAD_SECONDS);
+      const fill = document.getElementById("barFill");
+      const bar = document.getElementById("roadBar");
+      if (fill) fill.style.width = (journey.progress * 100) + "%";
+      if (bar) bar.setAttribute("aria-valuenow", String(Math.round(journey.progress * 100)));
+      const town = document.getElementById("town");
+      if (town) town.style.transform = "translateX(-50%) scale(" + (0.68 + journey.progress * 0.5) + ")";
+
+      journey.spawnIn -= dt;
+      if (journey.spawnIn <= 0 && journey.progress < 0.9) {
+        spawnActor();
+        journey.spawnIn = 0.62 + Math.random() * 0.28;
+      }
+
+      const now = performance.now();
+      for (let i = journey.items.length - 1; i >= 0; i -= 1) {
+        const item = journey.items[i];
+        item.y += dt * 34;
+        const near = Math.abs(item.x - journey.playerX) < 11 && Math.abs(item.y - 60) < 9;
+        if (near) {
+          if (item.kind === "scroll") {
+            addScore(1);
+            chime(720 + Math.random() * 180);
+            floatText(item.x, item.y, "+1");
+          } else if (now > journey.invuln) {
+            journey.invuln = now + 800;
+            const push = journey.playerX < item.x ? -12 : 12;
+            journey.playerX = clamp(journey.playerX + push, 10, 90);
+            if (player) {
+              player.style.left = journey.playerX + "%";
+              player.classList.add("hurt");
+            }
+            const world = document.getElementById("world");
+            if (world) world.classList.add("shake");
+            toast("躲开石头");
+            later(() => {
+              if (token !== loopToken) return;
+              document.getElementById("player")?.classList.remove("hurt");
+              document.getElementById("world")?.classList.remove("shake");
+            }, 280);
+          }
+          journey.items.splice(i, 1);
+          continue;
+        }
+        if (item.y > 110) journey.items.splice(i, 1);
+      }
+      syncActors();
+
+      if (journey.progress >= 1) {
+        journey.over = true;
+        addScore(5);
+        chimeChord();
+        showArrival();
+        return true;
+      }
+      return false;
+    }
+
+    function spawnActor() {
+      let x = 14 + Math.random() * 72;
+      if (Math.abs(x - journey.lastX) < 16) x = ((x + 34) % 72) + 14;
+      journey.lastX = x;
+      journey.items.push({
+        id: "it" + journey.seq,
+        x: x,
+        y: -8,
+        kind: Math.random() < 0.74 ? "scroll" : "rock"
+      });
+      journey.seq += 1;
+    }
+
+    function syncActors() {
+      const layer = document.getElementById("actors");
+      if (!layer) return;
+      const seen = new Set();
+      journey.items.forEach((item) => {
+        seen.add(item.id);
+        let el = document.getElementById(item.id);
+        if (!el) {
+          el = document.createElement("div");
+          el.id = item.id;
+          el.className = "actor " + item.kind;
+          el.innerHTML = item.kind === "scroll" ? scrollSVG() : rockSVG();
+          layer.appendChild(el);
+        }
+        el.style.left = item.x + "%";
+        el.style.top = item.y + "%";
+      });
+      Array.from(layer.children).forEach((el) => {
+        if (!seen.has(el.id)) el.remove();
+      });
+    }
+
+    function showArrival() {
+      const stage = document.getElementById("stage");
+      if (!stage || document.getElementById("arrival")) return;
+      const ov = document.createElement("div");
+      ov.id = "arrival";
+      ov.className = "overlay";
+      ov.innerHTML = '<div class="overlay-card"><h2>正午的光</h2><p>忽然天上发光，四面照着他。他听见有声音说：「扫罗！扫罗！你为什么逼迫我？」</p>' +
+        button("听那声音", "toDamascus") + "</div>";
+      stage.appendChild(ov);
+      on("toDamascus", "click", () => setScene("damascus"));
+    }
+
+    function setupHouse() {
+      let done = false;
+      const dialogue = document.getElementById("dialogue");
+      document.querySelectorAll("[data-door]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (done) return;
+          const door = btn.dataset.door;
+          if (door !== "judas") {
+            btn.classList.add("knocked");
+            if (dialogue) {
+              dialogue.textContent = door === "synagogue"
+                ? "会堂的门关着。那个人三日不看见，正等在主所吩咐的地方。"
+                : "旅店的人说：「这位盲眼的客人，我们不敢收留。」";
+            }
+            const chosen = document.querySelector(".house.stable");
+            if (chosen) chosen.classList.add("hinting");
+            return;
+          }
+          done = true;
+          btn.classList.add("open");
+          addScore(3);
+          chimeChord();
+          if (dialogue) dialogue.textContent = "亚拿尼亚进了那家，把手按在扫罗身上。";
+          const slot = document.getElementById("nextSlot");
+          if (slot) {
+            slot.innerHTML = button("亚拿尼亚按手", "toHealing");
+            on("toHealing", "click", () => setScene("healing"));
+          }
+        });
+      });
+    }
+
+    function setupHealing() {
+      let placed = 0;
+      document.querySelectorAll("[data-item]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          placed += 1;
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = btn.dataset.item;
+          document.getElementById("cribItems").appendChild(chip);
+          addScore(1);
+          chime(600 + placed * 55);
+          if (placed === ANANIAS_ITEMS.length) finishHealing();
+        });
+      });
+    }
+
+    function finishHealing() {
+      chimeChord();
+      const baby = document.getElementById("baby");
+      const halo = document.getElementById("halo");
+      const note = document.getElementById("finishNote");
+      const items = document.getElementById("itemRow");
+      if (baby) {
+        baby.innerHTML = seerSVG();
+        baby.hidden = false;
+      }
+      if (halo) halo.hidden = false;
+      if (note) note.hidden = false;
+      if (items) items.hidden = true;
+      on("toDisciplesIntro", "click", () => setScene("disciplesIntro"));
+    }
+
+    function setupSheep() {
+      const token = loopToken;
+      const spots = [
+        { x: 22, y: 26 },
+        { x: 42, y: 46 },
+        { x: 58, y: 30 },
+        { x: 28, y: 64 },
+        { x: 50, y: 62 }
+      ];
+      sheepRun = {
+        sheep: spots.map((spot, i) => ({
+          id: "disciple" + i,
+          x: spot.x,
+          y: spot.y,
+          vx: (i % 2 === 0 ? 1 : -1) * (9 + i),
+          vy: (i % 3 === 0 ? 1 : -1) * (8 + (i % 2)),
+          caught: false,
+          tx: spot.x,
+          ty: spot.y
+        }))
+      };
+      const layer = document.getElementById("flock");
+      sheepRun.sheep.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = s.id;
+        btn.className = "sheep";
+        btn.innerHTML = sheepSVG();
+        btn.setAttribute("aria-label", "把门徒领进教会");
+        btn.addEventListener("click", () => catchSheep(s, token));
+        layer.appendChild(btn);
+      });
+      let last = 0;
+      const loop = (t) => {
+        if (token !== loopToken) return;
+        if (!last) {
+          last = t;
+          requestAnimationFrame(loop);
+          return;
+        }
+        const dt = Math.min(0.033, (t - last) / 1000);
+        last = t;
+        stepSheep(dt);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    function catchSheep(s, token) {
+      if (s.caught || token !== loopToken) return;
+      s.caught = true;
+      const n = sheepRun.sheep.filter((one) => one.caught).length;
+      s.tx = 86;
+      s.ty = 20 + (n - 1) * 13;
+      addScore(1);
+      chime(680 + n * 36);
+      const count = document.getElementById("sheepCount");
+      if (count) count.textContent = n + " / 5";
+      const btn = document.getElementById(s.id);
+      if (btn) {
+        btn.classList.add("penned");
+        btn.setAttribute("aria-label", "已经在教会里");
+      }
+      if (n === sheepRun.sheep.length) {
+        chimeChord();
+        toast("门徒都聚齐了");
+        later(() => {
+          if (token === loopToken) setScene("escape");
+        }, 800);
+      }
+    }
+
+    function stepSheep(dt) {
+      sheepRun.sheep.forEach((s) => {
+        if (s.caught) {
+          s.x += (s.tx - s.x) * Math.min(1, dt * 4);
+          s.y += (s.ty - s.y) * Math.min(1, dt * 4);
+        } else {
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          if (s.x < 10) { s.x = 10; s.vx = Math.abs(s.vx); }
+          if (s.x > 68) { s.x = 68; s.vx = -Math.abs(s.vx); }
+          if (s.y < 18) { s.y = 18; s.vy = Math.abs(s.vy); }
+          if (s.y > 74) { s.y = 74; s.vy = -Math.abs(s.vy); }
+        }
+        const el = document.getElementById(s.id);
+        if (!el) return;
+        el.style.left = s.x + "%";
+        el.style.top = s.y + "%";
+      });
+    }
+
+    function setupFound() {
+      const token = loopToken;
+      later(() => {
+        if (token !== loopToken) return;
+        setVerse("「但扫罗的门徒听见他们的计谋，就夜间用筐子把他从城墙缒下去。」", "使徒行传 9:25");
+        const line = document.getElementById("foundLine");
+        if (line) line.hidden = false;
+      }, 1600);
+      on("toHardship", "click", () => setScene("hardship"));
+    }
+
+    function setupMagi() {
+      let step = 0;
+      let done = false;
+      document.querySelectorAll("[data-gift]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (done || btn.classList.contains("given")) return;
+          if (btn.dataset.gift !== VESSELS[step].id) {
+            btn.classList.remove("shake");
+            void btn.offsetWidth;
+            btn.classList.add("shake");
+            toast("先看经文里谁排在前面");
+            chime(196, 0.18);
+            return;
+          }
+          btn.classList.add("given");
+          btn.disabled = true;
+          step += 1;
+          addScore(2);
+          chime(640 + step * 70);
+          const prompt = document.getElementById("giftPrompt");
+          if (step >= VESSELS.length) {
+            done = true;
+            chimeChord();
+            if (prompt) prompt.textContent = "「他要在外邦人和君王并以色列人面前宣扬我的名。」（使徒行传 9:15）";
+            const slot = document.getElementById("nextSlot");
+            if (slot) slot.hidden = false;
+            on("toEnd", "click", () => setScene("ending"));
+            return;
+          }
+          if (prompt) prompt.textContent = "第 " + (step + 1) + " 处，还是按底下那句经文的顺序。";
+        });
+      });
+    }
+
+    function bindScene() {
+      on("musicBtn", "click", toggleMusic);
+      switch (state.scene) {
+        case "title":
+          on("startBtn", "click", () => {
+            unlockAudio();
+            state.score = 0;
+            setScene("roadIntro");
+          });
+          break;
+        case "roadIntro":
+          on("goJourney", "click", () => setScene("journey"));
+          break;
+        case "journey":
+          setupJourney();
+          break;
+        case "damascus":
+          on("toBlind", "click", () => {
+            addScore(3);
+            chimeChord();
+            setScene("blindIntro");
+          });
+          break;
+        case "blindIntro":
+          on("toHouse", "click", () => setScene("house"));
+          break;
+        case "house":
+          setupHouse();
+          break;
+        case "healing":
+          setupHealing();
+          break;
+        case "disciplesIntro":
+          on("goDisciples", "click", () => setScene("disciples"));
+          break;
+        case "disciples":
+          setupSheep();
+          break;
+        case "escape":
+          setupFound();
+          break;
+        case "hardship":
+          on("toVessels", "click", () => setScene("vessels"));
+          break;
+        case "vessels":
+          setupMagi();
+          break;
+        case "ending":
+          on("replay", "click", () => {
+            state.score = 0;
+            setScene("title");
+          });
+          break;
+        default:
+          break;
+      }
+    }
+
+    function render() {
+      document.body.dataset.scene = state.scene;
+      app.innerHTML = state.scene === "title" ? titleHTML() : shellHTML();
+      bindScene();
+      syncMusicButton();
+    }
+
+    function setScene(name) {
+      halt();
+      input.left = false;
+      input.right = false;
+      state.scene = name;
+      render();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        input.left = true;
+        if (state.scene === "journey") e.preventDefault();
+      }
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        input.right = true;
+        if (state.scene === "journey") e.preventDefault();
+      }
+      if (e.key === "Enter" && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") {
+        const primary = document.querySelector("[data-enter='1']");
+        if (primary) {
+          e.preventDefault();
+          primary.click();
+        }
+      }
+    });
+
+    document.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") input.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") input.right = false;
+    });
+
+    window.addEventListener("blur", () => {
+      input.left = false;
+      input.right = false;
+    });
+
+    function makeStarfield() {
+      const el = document.getElementById("starfield");
+      const bits = [];
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      for (let i = 0; i < 90; i += 1) {
+        const x = Math.floor(Math.random() * w);
+        const y = Math.floor(Math.random() * h * 0.9);
+        const blur = Math.random() > 0.86 ? 1 : 0;
+        const alpha = (0.28 + Math.random() * 0.65).toFixed(2);
+        bits.push(x + "px " + y + "px 0 " + blur + "px rgba(255,255,255," + alpha + ")");
+      }
+      el.style.boxShadow = bits.join(",");
+    }
+
+    const flakes = Array.from({ length: 70 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.3 + 0.5,
+      s: Math.random() * 24 + 10,
+      w: Math.random() * 0.8 + 0.2
+    }));
+
+    function drawDust(time) {
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ffe6a8";
+      const sec = (time || 0) / 1000;
+      flakes.forEach((flake) => {
+        const y = reduceMotion ? flake.y * h : ((flake.y + (sec * flake.s) / h) % 1) * h;
+        const x = flake.x * w + (reduceMotion ? 0 : Math.sin(sec * flake.w + flake.y * 8) * 14);
+        ctx.globalAlpha = 0.1 + flake.r / 7;
+        ctx.beginPath();
+        ctx.arc(x, y, flake.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      if (!reduceMotion) requestAnimationFrame(drawDust);
+    }
+
+    makeStarfield();
+    window.addEventListener("resize", makeStarfield);
+    requestAnimationFrame(drawDust);
+    render();
+  </script>
+</body>
+</html>
